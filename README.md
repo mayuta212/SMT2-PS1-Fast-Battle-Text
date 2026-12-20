@@ -1,4 +1,4 @@
-# SMT2 PS Fast Battle Text
+# SMT2 PS1 Fast Battle Text
 
 [日本語](README.ja.md)
 
