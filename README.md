@@ -1,10 +1,31 @@
 # SMT2 PS Fast Battle Text
 
-[日本語](README.ja.md) | [Raw PS1 codes](codes/EXP06.txt) | [Technical notes](docs/technical-notes.md)
+[日本語](README.ja.md)
 
-A small runtime quality-of-life patch for the Japanese PlayStation version of **Shin Megami Tensei II**. It reduces battle text typing delays and processes up to 32 ordinary characters per update while retaining message control handling.
+A PlayStation (PS1/PSX) cheat code for the corrected Japanese version of **Shin Megami Tensei II** that reduces battle message delays without a global game speed-up.
 
-Unlike global speed-up codes, it does not change the game's clock or deliberately accelerate gameplay or animations.
+## Cheat code — EXP06 (fast battle text)
+
+```text
+8008B4FC 0000
+8008B504 001F
+8008B506 2416
+8008B55C 4000
+8008B55E 3082
+8008B570 1023
+8008B572 02C2
+8008B574 FFF0
+8008B576 1C40
+8008B578 FFFF
+8008B57A 26D6
+8008B596 AE54
+```
+
+[Download plain-text codes](codes/EXP06.txt)
+
+Apply all 12 lines together using a PS1-compatible cheat device or emulator that supports this code format. Tested on the Japanese Game Archives edition (NPJJ-00435) using CWCheat POPS on a real PSP. Other versions and devices are not yet verified. Back up your save before trying the code.
+
+The patch processes up to 32 ordinary characters per update, retaining message control and end-marker handling. It does not deliberately alter the game clock, gameplay speed or animation speed.
 
 ## Compatibility
 
@@ -17,7 +38,7 @@ Unlike global speed-up codes, it does not change the game's clock or deliberatel
 
 This is the corrected Japanese Game Archives edition. Do not assume the original buggy PS1 release or the SFC version is compatible. Long-term stability and other text call sites have not been exhaustively tested.
 
-## Install on PSP
+## Optional: PSP / CWCheat database
 
 1. Back up your existing `ms0:/seplugins/cwcheat/cheatpops.db` and your game save.
 2. Download [the ordinary-ID database](codes/cheatpops.db). If CWCheat actually displays `UNKNOWN` **for this game**, use [the UNKNOWN fallback](codes/unknown/cheatpops.db) instead.
@@ -29,7 +50,7 @@ This is the corrected Japanese Game Archives edition. Do not assume the original
 
 ## Tune text speed
 
-Edit the value of the line `_L 8008B504 001F` (EXP06):
+Edit the value of `8008B504 001F` (EXP06). In a CWCheat database, this is `_L 8008B504 001F`:
 
 | Value | Maximum ordinary characters processed in a batch |
 | --- | ---: |
